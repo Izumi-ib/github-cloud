@@ -1,0 +1,11 @@
+scenario,variant,human_steps,total_steps,time_seconds
+Initial Deploy,Manual,6,6,165
+New Release,Manual,7,7,191
+Hotfix,Manual,7,7,175
+Rollback,Manual,4,4,66
+Pod Failure,Manual,3,3,25
+Initial Deploy,Automated,1,7,160
+New Release,Automated,1,7,155
+Hotfix,Automated,1,7,153
+Rollback,Automated,1,7,175
+Pod Failure,Automated,0,0,18

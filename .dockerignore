@@ -1,0 +1,6 @@
+.github
+experiments
+charts
+presentation
+*.md
+.gitignore
