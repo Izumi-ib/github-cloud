@@ -8,7 +8,7 @@ env:
   IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/cloud-project
 
 jobs:
-  build-and-deploy:
+  build-and-push:
     runs-on: ubuntu-latest
 
     steps:
@@ -30,20 +30,5 @@ jobs:
             ${{ env.IMAGE }}:${{ github.sha }}
             ${{ env.IMAGE }}:latest
 
-      - name: Set up kubectl
-        uses: azure/setup-kubectl@v3
-
-      - name: Configure kubeconfig
-        run: |
-          mkdir -p $HOME/.kube
-          echo "${{ secrets.KUBECONFIG_B64 }}" | base64 -d > $HOME/.kube/config
-          chmod 600 $HOME/.kube/config
-
-      - name: Deploy to Kubernetes
-        run: |
-          kubectl set image deployment/cloud-project \
-            cloud-project=${{ env.IMAGE }}:${{ github.sha }}
-          kubectl rollout status deployment/cloud-project --timeout=120s
-
-      - name: Verify deployment
-        run: kubectl get pods -l app=cloud-project
+      - name: Output image tag
+        run: echo "Pushed ${{ env.IMAGE }}:${{ github.sha }}"
