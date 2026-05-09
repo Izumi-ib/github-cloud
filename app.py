@@ -10,7 +10,7 @@ START_TIME = time.time()
 def hello():
     version = os.environ.get('APP_VERSION', 'v1.0')
     hostname = socket.gethostname()
-    return f"Hello from Cloud Project! Version: {version}, Pod: {hostname}\n"
+    return f"Hello from Cloud Project! Version: {version}, Pod: {hostname} [CI/CD]\n"
 
 @app.route('/health')
 def health():
